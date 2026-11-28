@@ -12,6 +12,7 @@ CONF_HOST = "host"
 CONF_USERNAME = "username"
 CONF_PASSWORD = "password"
 CONF_SCAN_INTERVAL = "scan_interval"
+CONF_IMPORT_HISTORY = "import_history"
 
 # API
 API_BASE = "/api/v1"

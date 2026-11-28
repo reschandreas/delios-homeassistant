@@ -11,6 +11,7 @@ from .const import (
     CONF_PASSWORD,
     CONF_SCAN_INTERVAL,
     CONF_USERNAME,
+    CONF_IMPORT_HISTORY,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
 )
@@ -71,6 +72,10 @@ class DeliosOptionsFlow(config_entries.OptionsFlow):
                         CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL.total_seconds()
                     ),
                 ): int,
+                vol.Optional(
+                    CONF_IMPORT_HISTORY,
+                    default=self.config_entry.options.get(CONF_IMPORT_HISTORY, False),
+                ): bool,
             }
         )
         return self.async_show_form(step_id="init", data_schema=schema)

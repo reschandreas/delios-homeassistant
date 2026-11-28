@@ -1,7 +1,12 @@
 {
   "domain": "delios",
   "name": "Delios",
-  "codeowners": ["@reschandreas"],
+  "after_dependencies": [
+    "recorder"
+  ],
+  "codeowners": [
+    "@reschandreas"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/reschandreas/delios-homeassistant",
   "integration_type": "hub",

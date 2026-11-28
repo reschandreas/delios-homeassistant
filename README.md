@@ -48,6 +48,29 @@ They start at zero, retain their totals across Home Assistant restarts, and do n
 
 After deploying and restarting, confirm the sensors have numeric states. Then open **Settings → Dashboards → Energy** and select them for grid import/export and solar production. Remove existing alperia sources only after the Delios sources are working. Existing lifetime totalizers and their long-term statistics are left unchanged.
 
+### Importing historical data
+
+The appliance keeps bucketed energy history (hourly/daily/monthly) reachable at
+`/api/v1/chart/{period}/{from}/{to}`. To backfill the Home Assistant Energy
+dashboard with it, call the **`delios.import_history`** service (Developer
+Tools → Services) with:
+
+- `period`: `0` (hourly, recommended), `1` (daily) or `2` (monthly).
+- `days`: how far back to import (default `7`). Used when `start_date`/`end_date` are omitted.
+- `start_date` / `end_date`: optional `YYYY-MM-DD` strings defining an explicit
+  range (e.g. `start_date: 2025-01-01`, `end_date: 2025-12-31`). When given,
+  `days` is ignored.
+
+The service fetches the chart data and inserts it as recorder statistics for
+the three calculated energy sensors, aligning the historical sums with each
+sensor's current total. Import is best-effort: errors are logged and never
+crash the integration. Hourly imports (`period: 0`) give the best Energy
+dashboard resolution; older granularities are approximate.
+
+Alternatively, enable the optional **Import history on setup** toggle in the
+integration's Options (Settings → Devices & Services → Delios → Configure);
+when enabled, a one-time hourly import of the last 7 days runs during setup.
+
 ## Standalone client
 
 ```bash

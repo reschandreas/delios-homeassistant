@@ -1,3 +1,19 @@
+# v0.1.2 — Historical data and Energy dashboard polish
+
+Small follow-up to v0.1.0. The integration now feeds the Energy dashboard better and can pull in past data from the inverter.
+
+## What's new
+
+- Calculated grid-import, grid-export, and PV energy sensors, so the Energy dashboard works out of the box.
+- Optional one-time historical import: backfill the last 7 days (or a custom range) into the recorder from the inverter's own chart data.
+- A new `delios.import_history` service for re-running the import on demand.
+- Manifest and packaging fixes so Hassfest and HACS validation pass cleanly.
+
+## Upgrade notes
+
+- Historical import is opt-in via the integration options; nothing runs automatically unless you enable it.
+- No breaking changes — existing dashboards keep working.
+
 # v0.1.0 — First release
 
 First public release of the Delios Home Assistant custom integration.

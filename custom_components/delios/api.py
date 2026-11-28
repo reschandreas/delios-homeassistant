@@ -131,3 +131,19 @@ class DeliosApi:
 
     async def change_password(self, new_password):
         return await self._put(f"{API_BASE}/user/password", {"password": new_password})
+
+    async def chart(self, period, from_dt, to_dt):
+        """Fetch bucketed historical energy.
+
+        ``period``: 0 = daily (hourly buckets), 1 = weekly (daily buckets),
+        2 = yearly (monthly buckets). ``from_dt``/``to_dt`` are datetimes.
+        Mirrors the standalone client's timezone handling.
+        """
+        import time
+
+        tzoff = time.timezone
+
+        def jsts(d):
+            return int((d.timestamp() * 1000 - tzoff * 1000) / 1000)
+
+        return await self._get(f"{API_BASE}/chart/{period}/{jsts(from_dt)}/{jsts(to_dt)}")

@@ -1,0 +1,36 @@
+import_history:
+  name: Import history
+  description: Import historical energy data from the Delios inverter into the Home Assistant recorder.
+  fields:
+    period:
+      name: Period
+      description: Time granularity of the imported data (0 = hourly, 1 = daily, 2 = monthly).
+      required: false
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 2
+          step: 1
+          mode: box
+    days:
+      name: Days
+      description: Number of days of history to import.
+      required: false
+      default: 7
+      selector:
+        number:
+          min: 1
+          mode: box
+    start_date:
+      name: Start date
+      description: Optional start date (YYYY-MM-DD).
+      required: false
+      selector:
+        text:
+    end_date:
+      name: End date
+      description: Optional end date (YYYY-MM-DD).
+      required: false
+      selector:
+        text:
